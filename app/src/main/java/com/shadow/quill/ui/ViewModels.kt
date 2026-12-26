@@ -192,8 +192,8 @@ class EditorViewModel(private val c: AppContainer, private val handle: SavedStat
         }
     }
 
-    fun setTitle(t: String) { title = t; textEdited() }
-    fun setBody(t: String) { body = t; textEdited() }
+    fun updateTitle(t: String) { title = t; textEdited() }
+    fun updateBody(t: String) { body = t; textEdited() }
 
     fun setItemText(index: Int, text: String) {
         if (index !in items.indices) return
@@ -233,7 +233,7 @@ class EditorViewModel(private val c: AppContainer, private val handle: SavedStat
     fun undo() { recordNow(); history.undo()?.let { applySnap(it); canUndo = history.canUndo; canRedo = history.canRedo; scheduleSave() } }
     fun redo() { history.redo()?.let { applySnap(it); canUndo = history.canUndo; canRedo = history.canRedo; scheduleSave() } }
 
-    fun setColor(col: NoteColor) { color = col; scheduleSave() }
+    fun updateColor(col: NoteColor) { color = col; scheduleSave() }
     fun togglePin() { pinned = !pinned; if (pinned) archived = false; scheduleSave() }
     fun toggleLabel(labelId: Long) { labelIds = if (labelId in labelIds) labelIds - labelId else labelIds + labelId; scheduleSave() }
     fun createLabel(name: String) {

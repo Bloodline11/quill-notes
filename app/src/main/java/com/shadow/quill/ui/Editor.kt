@@ -257,7 +257,7 @@ fun EditorScreen(onBack: () -> Unit) {
         vm.canUndo, vm.canRedo, vm.focusKey, vm.focusBody, vm.wordCount(),
     )
     val cb = EditorCallbacks(
-        onBack = ::leave, onTitle = vm::setTitle, onBody = vm::setBody, onItemText = vm::setItemText, onToggle = vm::toggleItem,
+        onBack = ::leave, onTitle = vm::updateTitle, onBody = vm::updateBody, onItemText = vm::setItemText, onToggle = vm::toggleItem,
         onDelete = vm::deleteItem, onMove = vm::moveItem, onAddItem = vm::addItem, onUndo = vm::undo, onRedo = vm::redo,
         onPin = vm::togglePin, onReminder = { showReminder = true },
         onArchive = {
@@ -266,7 +266,7 @@ fun EditorScreen(onBack: () -> Unit) {
                 snack.show(if (nowArchived) "Note archived" else "Note unarchived", "Undo") { c.appScope.launchArchive(c, id, !nowArchived) }
             }
         },
-        onColor = vm::setColor, onLabels = { showLabels = true },
+        onColor = vm::updateColor, onLabels = { showLabels = true },
         onShare = {
             ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, vm.plainText()).putExtra(Intent.EXTRA_SUBJECT, vm.title), "Share note"))
         },
