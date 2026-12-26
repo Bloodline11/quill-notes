@@ -65,6 +65,7 @@ object Notifications {
         )
     }
 
+    @android.annotation.SuppressLint("MissingPermission")
     fun show(context: Context, noteId: Long, title: String, text: String) {
         ensureChannel(context)
         val scheduler = context.container.scheduler
