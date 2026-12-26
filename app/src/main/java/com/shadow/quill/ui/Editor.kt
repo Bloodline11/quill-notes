@@ -147,7 +147,7 @@ private fun TextBody(ui: EditorUi, cb: EditorCallbacks) {
 private fun ChecklistBody(ui: EditorUi, cb: EditorCallbacks) {
     var focusedKey by remember { mutableStateOf<Long?>(null) }
     val state = rememberLazyListState()
-    LazyColumn(Modifier.fillMaxSize().testTag("checklist"), state, contentPadding = PaddingValues(horizontal = 10.dp, bottom = 24.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("checklist"), state, contentPadding = PaddingValues(start = 10.dp, end = 10.dp, bottom = 24.dp)) {
         item(key = "header") { Header(ui, cb) }
         item(key = "gap") { Box(Modifier.size(22.dp)) }
         itemsIndexed(ui.items, key = { _, it -> it.key }) { index, item ->

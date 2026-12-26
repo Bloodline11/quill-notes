@@ -1,7 +1,7 @@
 package com.shadow.quill.ui
 
 import android.provider.Settings
-import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.snap
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -72,7 +72,7 @@ val Grotesk = FontFamily(
 
 val LocalMotion = staticCompositionLocalOf { false }
 
-fun <T> AnimationSpec<T>.orSnap(enabled: Boolean): AnimationSpec<T> = if (enabled) this else snap()
+fun <T> FiniteAnimationSpec<T>.orSnap(enabled: Boolean): FiniteAnimationSpec<T> = if (enabled) this else snap()
 
 @Composable
 fun QuillTheme(motion: Boolean? = null, content: @Composable () -> Unit) {

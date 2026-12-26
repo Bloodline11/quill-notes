@@ -248,7 +248,7 @@ fun CaptureOverlay(capture: CaptureUi?, a: HomeActions) {
     }
     AnimatedVisibility(
         capture != null,
-        enter = slideInVertically(spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow).orSnap(motion)) { it },
+        enter = slideInVertically(spring<androidx.compose.ui.unit.IntOffset>(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow).orSnap(motion)) { it },
         exit = slideOutVertically(tween(if (motion) 160 else 0)) { it },
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
