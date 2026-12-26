@@ -1,0 +1,12 @@
+FAILURES!!!
+Tests run: 25,  Failures: 4
+[36] RETRY instrumented suite (see instrumented-attempt1.txt)
+FAILURES!!!
+Tests run: 25,  Failures: 3
+[36] FAIL  instrumented UI suite
+OK (1 test)
+[36] PASS  e2e seed
+[36] INFO  process after kill: ''
+OK (1 test)
+[36] PASS  text survives kill and relaunch
+[36] SOME FAILED
