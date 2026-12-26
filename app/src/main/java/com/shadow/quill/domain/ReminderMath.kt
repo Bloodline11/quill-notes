@@ -55,7 +55,7 @@ object ReminderMath {
             diff < 60_000 -> "Edited just now"
             min < 60 -> "Edited $min min ago"
             min < 60 * 24 -> "Edited ${min / 60} h ago"
-            else -> "Edited " + LocalDate.ofInstant(Instant.ofEpochMilli(updatedAt), zone)
+            else -> "Edited " + Instant.ofEpochMilli(updatedAt).atZone(zone).toLocalDate()
                 .format(DateTimeFormatter.ofPattern("d MMM", Locale.UK))
         }
     }

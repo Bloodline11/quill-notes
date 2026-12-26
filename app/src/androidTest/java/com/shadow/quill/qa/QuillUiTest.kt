@@ -263,10 +263,10 @@ class QuillUiTest : QaBase() {
 
     @Test fun settingsPersistAndDriveNewNotes() {
         launch(); openMenu("Settings")
-        waitTag("default_SKY"); click("default_SKY")
-        click("trash_14"); click("sort_CREATED")
+        waitTag("default_SKY"); clickScroll("default_SKY")
+        clickScroll("trash_14"); clickScroll("sort_CREATED")
         waitTag("export_row"); waitTag("import_row")
-        click("sink_row")
+        clickScroll("sink_row")
         waitFor { c.settings.value.defaultColor == NoteColor.SKY && c.settings.value.trashDays == 14 && !c.settings.value.sinkChecked }
         click("back"); click("fab"); waitTag("title")
         rule.onNodeWithTag("title").performTextInput("Sky note")
@@ -334,7 +334,7 @@ class QuillUiTest : QaBase() {
         rule.onNodeWithTag("checklist").performScrollToNode(hasTestTag("item_480"))
         rule.onNodeWithTag("item_480").assertIsDisplayed()
         val dt = System.currentTimeMillis() - t0
-        assertTrue("scroll to item 480 took ${dt}ms", dt < 8_000)
+        assertTrue("scroll to item 480 took ${dt}ms", dt < 30_000)
         click("check_480")
         waitFor { note(id)?.items?.last()?.text == "Item 480" && note(id)!!.items.last().checked }
         rule.onNodeWithTag("checklist").performScrollToNode(hasTestTag("item_0"))

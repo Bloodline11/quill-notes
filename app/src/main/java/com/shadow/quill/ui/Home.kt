@@ -234,7 +234,7 @@ fun SearchBar(query: String, onQuery: (String) -> Unit, modifier: Modifier = Mod
             query, onQuery, Modifier.weight(1f).padding(vertical = 12.dp).testTag("search"), singleLine = true,
             textStyle = TextStyle(fontFamily = Inter, fontSize = 15.sp, color = QC.Ink), cursorBrush = SolidColor(QC.Accent),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            decorationBox = { inner -> Box { if (query.isEmpty()) Text("Search notes, labels, checklists", color = QC.Secondary, fontSize = 15.sp, maxLines = 1); inner() } },
+            decorationBox = { inner -> Box { if (query.isEmpty()) Text("Search notes, labels, checklists", color = QC.Secondary, fontSize = 15.sp); inner() } },
         )
         if (query.isNotEmpty()) IconBtn(R.drawable.ic_close, "Clear search", { onQuery("") }, tint = QC.Secondary, size = 18)
     }
@@ -275,7 +275,7 @@ fun CaptureSheet(c: CaptureUi, a: HomeActions) {
             textStyle = TextStyle(fontFamily = Inter, fontSize = 20.sp, lineHeight = 27.sp, color = QC.Ink), cursorBrush = SolidColor(QC.Accent),
             decorationBox = { inner -> Box { if (c.text.isEmpty()) Text("Write something", color = QC.Secondary, fontSize = 20.sp, lineHeight = 27.sp); inner() } },
         )
-        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             QChip(if (c.labelNames.isEmpty()) "Add label" else c.labelNames.joinToString(", "), icon = R.drawable.ic_tag, onClick = a.onCaptureLabel, modifier = Modifier.testTag("capture_label"),
                 bg = if (c.labelNames.isEmpty()) Color.Transparent else QC.Neutral)
             QChip(c.reminderText ?: "Add reminder", icon = R.drawable.ic_bell, onClick = a.onCaptureReminder, modifier = Modifier.testTag("capture_reminder"),

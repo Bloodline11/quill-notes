@@ -188,7 +188,7 @@ fun NoteCard(
             androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 chips.forEach {
                     Text(
-                        it, color = QC.Body, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        it, color = QC.Body, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(if (white) QC.Neutral else Color.White.copy(alpha = 0.7f)).padding(horizontal = 9.dp, vertical = 3.dp),
                     )
                 }

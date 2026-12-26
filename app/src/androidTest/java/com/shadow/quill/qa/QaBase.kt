@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
@@ -66,6 +67,7 @@ open class QaBase {
     fun waitFor(timeout: Long = 10_000, what: () -> Boolean) = rule.waitUntil(timeout) { runCatching(what).getOrDefault(false) }
 
     fun click(tag: String) { waitTag(tag); rule.onNodeWithTag(tag).performClick() }
+    fun clickScroll(tag: String) { waitTag(tag); rule.onNodeWithTag(tag).performScrollTo().performClick() }
     fun clickText(text: String) { waitText(text); rule.onAllNodesWithText(text)[0].performClick() }
     fun openMenu(item: String) { click("more_menu"); clickText(item) }
 }

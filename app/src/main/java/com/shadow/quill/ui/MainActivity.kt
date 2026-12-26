@@ -76,7 +76,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        i.action = null
     }
 
     companion object {
