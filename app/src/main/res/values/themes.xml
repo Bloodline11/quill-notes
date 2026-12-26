@@ -1,0 +1,11 @@
+<resources>
+<style name="Theme.Quill" parent="android:Theme.Material.Light.NoActionBar">
+<item name="android:windowBackground">@color/quill_bg</item>
+<item name="android:colorBackground">@color/quill_bg</item>
+<item name="android:forceDarkAllowed">false</item>
+<item name="android:statusBarColor">@android:color/transparent</item>
+<item name="android:navigationBarColor">@android:color/transparent</item>
+<item name="android:windowLightStatusBar">true</item>
+<item name="android:windowSoftInputMode">adjustResize</item>
+</style>
+</resources>

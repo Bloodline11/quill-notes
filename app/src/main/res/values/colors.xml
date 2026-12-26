@@ -1,0 +1,8 @@
+<resources>
+<color name="quill_bg">#F3F5F8</color>
+<color name="quill_ink">#1A2230</color>
+<color name="quill_accent">#2A44D4</color>
+<color name="quill_border">#DDE3EA</color>
+<color name="quill_secondary">#516070</color>
+<color name="white">#FFFFFF</color>
+</resources>
